@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Welcome To Task Manager </title>
+
+    <script src = "script.js"> </script>
+
+    <style>
+        body{
+
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #013220;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+
+        }
+
+        .task-container{
+
+            background:#cfcfc4 ;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            width: 500px;
+            max-width: 550%;
+            height: 85vh;
+            margin: 20px;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            box-sizing: border-box;
+            overflow: hidden;
+            justify-self: unset;
+            overflow-y: auto;
+            position: relative;
+            
+           
+
+        }
+
+        .footer-text {
+
+            font-size: 15px;
+            color: #242124;
+            line-height: 1.4;
+            position:absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            text-align: center; 
+            font-size: 15px;
+            color: #242124;
+            line-height: 1.4;
+            background: #cfcfc4; 
+            padding: 10px 0;
+
+        }
+
+        h1 {
+
+            color: #013220;
+            margin-bottom: 1.5rem;
+
+        }
+
+        .addTask {
+
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            justify-content: center;
+
+        }
+
+        input[type = "text"] {
+
+            border: 1px solid black;
+            flex: 1px;
+            padding: 5px;
+            border-radius: 15px;
+            outline: none;
+
+        }
+
+        .add {
+
+            background: #013220;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+
+        }
+
+        .add:hover {
+
+            background: #2a8000;
+
+        }
+
+        .filters {
+
+            position: absolute;
+            bottom: 65px; 
+            left: 0;
+            right: 0;
+            margin-bottom: 0;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            background: #cfcfc4; 
+            padding: 10px 0;
+            z-index: 10; 
+
+        }
+
+         .filter-btn {
+
+            background: transparent;
+            border: 1px solid black;
+            color: #2a8000;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            cursor: pointer;
+           
+            
+
+        }
+
+        .filter-btn.active {
+
+            background: #2a8000;
+            color: white;
+
+        }
+
+        #task-list {
+
+            list-style: none;
+            padding: 0;
+            text-align: left;
+            overflow-y: auto;    
+            overflow-x: hidden;
+            margin: 0;
+            max-height: 500px;   
+            padding-right: 10px;
+
+        }
+
+        .task-item {
+
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+
+        }
+
+        .task-item.completed span {
+
+            text-decoration: line-through;
+            color: #888;
+
+        }
+
+        .actions button {
+
+            margin-left: 5px;
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-size: 1.1rem;
+
+        }
+
+    </style>
+</head>
+<body>
+    
+
+    <div class="task-container">
+
+        <h1> Hello Researchers ! </h1>
+
+        <!-------FR-1 : ADD A NEW TASK---------> 
+
+        <div class = "addTask">
+
+            <input type = "text" id = "input-task" placeholder="Enter new research task.....">
+
+            <button class="add" onclick="taskAdd()"> + </button> 
+
+        </div>
+
+         <!-------FR-2 : TASK LIST DISPLAY --------->
+
+            <ul id="task-list"> </ul>
+
+         <!-------FR-3 : FILTER TASKS --------->
+
+         <div class="filters">
+            <button class="filter-btn active" onclick="filterTasks('all')"> All </button>
+            <button class="filter-btn " onclick="filterTasks('pending')"> Pending </button>
+            <button class="filter-btn " onclick="filterTasks('completed')"> Completed </button>
+         </div>
+        
+        <div class="footer-text">
+
+            Technology Innovation Center | Established 2026 | UT011083
+
+        </div>
+
+    </div>
+
+</body>
+</html>
